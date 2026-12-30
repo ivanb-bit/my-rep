@@ -35,7 +35,6 @@
     <span style = 'font-size: 3rem;'id="seconds">0</span> sec.
     </div>
     <script>
-    // Укажи свою целевую дату (например, конец 2026 года)
     const targetDate = new Date("July 25, 2027 23:59:59").getTime();
 
     function updateCountdown() {
@@ -47,20 +46,17 @@
             return;
         }
 
-        // Считаем дни, часы, минуты и секунды
         const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
         const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
 
-        // Выводим цифры в HTML
         document.getElementById("days").innerText = days;
         document.getElementById("hours").innerText = hours;
         document.getElementById("minutes").innerText = minutes;
         document.getElementById("seconds").innerText = seconds;
     }
 
-    // Запускаем сразу при загрузке и обновляем каждую секунду
     updateCountdown();
     setInterval(updateCountdown, 1000);
 </script>
