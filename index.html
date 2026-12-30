@@ -81,11 +81,9 @@
     <script>
         async function fetchMyStats() {
             try {
-                // Стучимся на наш встроенный эндпоинт
                 const res = await fetch('/api/wca');
                 const data = await res.json();
 
-                // Вставляем цифры в HTML
                 document.getElementById('comps').innerText = data.competitions;
                 document.getElementById('gold').textContent = data.gold;
                 document.getElementById('silver').textContent = data.silver;
